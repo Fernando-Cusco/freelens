@@ -980,6 +980,48 @@ exports[`download logs options in logs dock tab > opening pod logs > when logs a
                   </span>
                 </div>
                 <div
+                  class="refresh"
+                >
+                  <span
+                    class="MuiSlider-root Slider slider Mui-disabled disabled MuiSlider-colorPrimary MuiSlider-sizeMedium css-13vpke-MuiSlider-root"
+                  >
+                    <span
+                      class="MuiSlider-rail css-hat6nr-MuiSlider-rail"
+                    />
+                    <span
+                      class="MuiSlider-track track css-xvk2i-MuiSlider-track"
+                      style="left: 0%; width: 0%;"
+                    />
+                    <span
+                      class="MuiSlider-thumb thumb Mui-disabled disabled MuiSlider-thumb thumb Mui-disabled disabled css-1r1jhet-MuiSlider-thumb"
+                      data-index="0"
+                      style="left: 0%;"
+                    >
+                      <input
+                        aria-label="Refresh interval"
+                        aria-orientation="horizontal"
+                        aria-valuemax="60"
+                        aria-valuemin="0"
+                        aria-valuenow="0"
+                        aria-valuetext="Live"
+                        data-index="0"
+                        disabled=""
+                        max="60"
+                        min="0"
+                        step="1"
+                        style="border: 0px; clip-path: inset(50%); height: 100%; margin: -1px; overflow: hidden; padding: 0px; position: absolute; white-space: nowrap; width: 100%; direction: ltr;"
+                        type="range"
+                        value="0"
+                      />
+                    </span>
+                  </span>
+                  <span
+                    class="label"
+                  >
+                    Live
+                  </span>
+                </div>
+                <div
                   class="flex gap-2 items-center"
                 >
                   <label
@@ -2008,6 +2050,48 @@ exports[`download logs options in logs dock tab > opening pod logs > when logs n
                 data-testid="log-controls"
               >
                 <div />
+                <div
+                  class="refresh"
+                >
+                  <span
+                    class="MuiSlider-root Slider slider Mui-disabled disabled MuiSlider-colorPrimary MuiSlider-sizeMedium css-13vpke-MuiSlider-root"
+                  >
+                    <span
+                      class="MuiSlider-rail css-hat6nr-MuiSlider-rail"
+                    />
+                    <span
+                      class="MuiSlider-track track css-xvk2i-MuiSlider-track"
+                      style="left: 0%; width: 0%;"
+                    />
+                    <span
+                      class="MuiSlider-thumb thumb Mui-disabled disabled MuiSlider-thumb thumb Mui-disabled disabled css-1r1jhet-MuiSlider-thumb"
+                      data-index="0"
+                      style="left: 0%;"
+                    >
+                      <input
+                        aria-label="Refresh interval"
+                        aria-orientation="horizontal"
+                        aria-valuemax="60"
+                        aria-valuemin="0"
+                        aria-valuenow="0"
+                        aria-valuetext="Live"
+                        data-index="0"
+                        disabled=""
+                        max="60"
+                        min="0"
+                        step="1"
+                        style="border: 0px; clip-path: inset(50%); height: 100%; margin: -1px; overflow: hidden; padding: 0px; position: absolute; white-space: nowrap; width: 100%; direction: ltr;"
+                        type="range"
+                        value="0"
+                      />
+                    </span>
+                  </span>
+                  <span
+                    class="label"
+                  >
+                    Live
+                  </span>
+                </div>
                 <div
                   class="flex gap-2 items-center"
                 >

@@ -8,6 +8,7 @@ import { observer } from "mobx-react";
 import { Checkbox } from "../../checkbox";
 import styles from "./controls.module.scss";
 import { DownloadLogsDropdown } from "./download-logs-dropdown";
+import { LogRefreshSlider } from "./refresh-slider";
 
 import type { LogTabViewModel } from "./logs-view-model";
 
@@ -49,6 +50,7 @@ export const LogControls = observer(({ model }: LogControlsProps) => {
           </span>
         )}
       </div>
+      <LogRefreshSlider model={model} disabled={previous} />
       <div className="flex gap-2 items-center">
         <Checkbox
           label="Show timestamps"

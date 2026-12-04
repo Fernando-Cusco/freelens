@@ -198,12 +198,14 @@ describe("user store tests", () => {
         showTimestamps: true,
         showWordWrap: false,
         maxCombinedLogsPods: 20,
+        refreshSeconds: 0,
       });
 
       state.logViewerPreferences = {
         showTimestamps: true,
         showWordWrap: false,
         maxCombinedLogsPods: 20,
+        refreshSeconds: 0,
       };
 
       expect(readJsonSync("/some-directory-for-user-data/lens-user-store.json")).toMatchObject({
@@ -219,6 +221,7 @@ describe("user store tests", () => {
         showTimestamps: false,
         showWordWrap: true,
         maxCombinedLogsPods: 20,
+        refreshSeconds: 0,
       };
 
       expect(
@@ -226,7 +229,7 @@ describe("user store tests", () => {
       ).toBeUndefined();
     });
 
-    describe("maxCombinedLogsPods of logViewerPreferences", () => {
+    describe("numbers of logViewerPreferences", () => {
       const loadStoredLogViewerPreferences = (logViewerPreferences: unknown) => {
         const writeJsonSync = di.inject(writeJsonSyncInjectable);
 
@@ -255,6 +258,7 @@ describe("user store tests", () => {
           showTimestamps: true,
           showWordWrap: true,
           maxCombinedLogsPods: 20,
+          refreshSeconds: 0,
         });
       });
 
@@ -303,6 +307,32 @@ describe("user store tests", () => {
         state.logViewerPreferences = { ...state.logViewerPreferences, maxCombinedLogsPods: 20 };
 
         expect(readStoredLogViewerPreferences()).toBeUndefined();
+      });
+
+      it.each([
+        [undefined, 0],
+        [null, 0],
+        ["5", 0],
+        [-1, 0],
+        [2.4, 2],
+        [60, 60],
+        [61, 60],
+      ])("reads a stored refreshSeconds of %j as %j", (stored, expected) => {
+        loadStoredLogViewerPreferences({ refreshSeconds: stored });
+
+        expect(state.logViewerPreferences.refreshSeconds).toBe(expected);
+      });
+
+      it.each([
+        [15, { refreshSeconds: 15 }],
+        [1000, { refreshSeconds: 60 }],
+        [0, undefined],
+      ])("stores a refreshSeconds of %j as %j", (value, expected) => {
+        loadStoredLogViewerPreferences({ refreshSeconds: 5 });
+
+        state.logViewerPreferences = { ...state.logViewerPreferences, refreshSeconds: value };
+
+        expect(readStoredLogViewerPreferences()).toEqual(expected);
       });
     });
   });

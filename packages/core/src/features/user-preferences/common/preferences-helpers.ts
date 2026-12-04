@@ -30,6 +30,10 @@ export interface LogViewerPreferences {
    * every few seconds.
    */
   maxCombinedLogsPods: number;
+  /**
+   * The seconds between two requests for new lines, or 0 to show them live.
+   */
+  refreshSeconds: number;
 }
 
 export const defaultMaxCombinedLogsPods = 20;
@@ -50,10 +54,26 @@ export function clampMaxCombinedLogsPods(value: unknown): number {
   return Math.min(maxMaxCombinedLogsPods, Math.max(minMaxCombinedLogsPods, Math.round(value)));
 }
 
+export const defaultLogRefreshSeconds = 0;
+export const maxLogRefreshSeconds = 60;
+
+/**
+ * Brings a value of `refreshSeconds` into its range, as
+ * `clampMaxCombinedLogsPods` does for its preference.
+ */
+export function clampLogRefreshSeconds(value: unknown): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    return defaultLogRefreshSeconds;
+  }
+
+  return Math.min(maxLogRefreshSeconds, Math.max(0, Math.round(value)));
+}
+
 export const defaultLogViewerPreferences: LogViewerPreferences = {
   showTimestamps: false,
   showWordWrap: true,
   maxCombinedLogsPods: defaultMaxCombinedLogsPods,
+  refreshSeconds: defaultLogRefreshSeconds,
 };
 
 export const defaultTerminalConfig: TerminalConfig = {

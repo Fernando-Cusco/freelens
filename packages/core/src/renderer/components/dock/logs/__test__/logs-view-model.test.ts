@@ -41,6 +41,7 @@ describe("LogTabViewModel", () => {
       showTimestamps: true,
       showWordWrap: true,
       maxCombinedLogsPods: 20,
+      refreshSeconds: 0,
     });
     expect(setLogTabData).toHaveBeenCalledWith("tab-id", {
       ...getDefaultOnePodLogTabData(),

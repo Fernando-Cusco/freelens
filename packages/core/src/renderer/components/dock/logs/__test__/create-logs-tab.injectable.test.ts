@@ -30,6 +30,7 @@ describe("create logs tab", () => {
       showTimestamps: true,
       showWordWrap: false,
       maxCombinedLogsPods: 20,
+      refreshSeconds: 0,
     };
 
     const createLogsTab = di.inject(createLogsTabInjectable);
@@ -54,6 +55,7 @@ describe("create logs tab", () => {
       showTimestamps: true,
       showWordWrap: false,
       maxCombinedLogsPods: 20,
+      refreshSeconds: 0,
     };
 
     const createLogsTab = di.inject(createLogsTabInjectable);
@@ -74,6 +76,7 @@ describe("create logs tab", () => {
       showTimestamps: false,
       showWordWrap: true,
       maxCombinedLogsPods: 50,
+      refreshSeconds: 0,
     };
 
     const createLogsTab = di.inject(createLogsTabInjectable);

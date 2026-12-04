@@ -8,6 +8,7 @@ import assert from "node:assert";
 import { isDefined } from "@freelensapp/utilities";
 import { computed } from "mobx";
 import {
+  clampLogRefreshSeconds,
   clampMaxCombinedLogsPods,
   defaultLogViewerPreferences,
 } from "../../../../features/user-preferences/common/preferences-helpers";
@@ -136,6 +137,10 @@ export class LogTabViewModel {
     clampMaxCombinedLogsPods(this.dependencies.userPreferencesState.logViewerPreferences?.maxCombinedLogsPods),
   );
 
+  readonly refreshSeconds = computed(() =>
+    clampLogRefreshSeconds(this.dependencies.userPreferencesState.logViewerPreferences?.refreshSeconds),
+  );
+
   /**
    * The pods whose logs are fetched and merged into this tab's log stream:
    * just the selected pod normally, or the pods of the workload, up to
@@ -180,6 +185,13 @@ export class LogTabViewModel {
     };
 
     this.updateLogTabData(partialPreferences);
+  };
+
+  setRefreshSeconds = (refreshSeconds: number) => {
+    this.dependencies.userPreferencesState.logViewerPreferences = {
+      ...(this.dependencies.userPreferencesState.logViewerPreferences ?? defaultLogViewerPreferences),
+      refreshSeconds,
+    };
   };
 
   loadLogs = () => this.dependencies.loadLogs(this.tabId, this.logSourcePods, this.logTabData);

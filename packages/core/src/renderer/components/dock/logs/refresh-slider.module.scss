@@ -1,0 +1,28 @@
+/**
+ * Copyright (c) Freelens Authors. All rights reserved.
+ * Licensed under MIT License. See LICENSE in root directory for more information.
+ */
+
+.refresh {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--padding) * 2);
+  /* Next to the checkboxes when they share a row. */
+  margin-left: auto;
+
+  .slider {
+    width: 100px;
+    /* As high as the thumb, so that the slider does not make the bar higher. */
+    padding: 8px 0;
+
+    &:global(.disabled) {
+      opacity: 0.5;
+    }
+  }
+}
+
+.label {
+  /* Wide enough for the longest text, so that the slider stays in place. */
+  min-width: 10ch;
+  white-space: nowrap;
+}

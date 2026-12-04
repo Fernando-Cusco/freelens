@@ -14,6 +14,7 @@ import isDevelopmentInjectable from "../../../common/vars/is-development.injecta
 import { defaultZoom, isZoomStep } from "../../zoom/common/zoom-steps";
 import {
   ClusterPageMenuOrder,
+  clampLogRefreshSeconds,
   clampMaxCombinedLogsPods,
   defaultEditorConfig,
   defaultExtensionRegistryUrlLocation,
@@ -193,11 +194,13 @@ const userPreferenceDescriptorsInjectable = getInjectable({
           ...defaultLogViewerPreferences,
           ...val,
           maxCombinedLogsPods: clampMaxCombinedLogsPods(val?.maxCombinedLogsPods),
+          refreshSeconds: clampLogRefreshSeconds(val?.refreshSeconds),
         }),
         toStore: (val) => {
           const clampedValue: LogViewerPreferences = {
             ...val,
             maxCombinedLogsPods: clampMaxCombinedLogsPods(val.maxCombinedLogsPods),
+            refreshSeconds: clampLogRefreshSeconds(val.refreshSeconds),
           };
           const storedValue: Partial<LogViewerPreferences> = {};
 
